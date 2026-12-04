@@ -7,12 +7,24 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { flake-parts, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ lib, ... }: {
-    imports =
-      builtins.readDir ./modules
-      |> lib.mapAttrsToList (name: _: ./modules/${name});
+    imports = [
+      inputs.home-manager.flakeModules.home-manager
+    ]
+      ++ lib.mapAttrsToList (name: _: let
+        module_path = ./modules/${name};
+      in
+        if builtins.pathExists "${module_path}/default.nix" then
+          import module_path
+        else
+          import ./defaults { inherit name; }
+      ) (builtins.readDir ./modules);
 
     systems = [
       "x86_64-linux"
