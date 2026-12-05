@@ -22,6 +22,9 @@ let
 
   # returns true if exports has the type attribute and it is not disabled
   shouldAdd = type: exports ? ${type} && !lib.elem type (exports._disabled or []);
+
+  mkAdd = type: lib.mkIf (shouldAdd type) exports.${type};
+  mkAddReadFtoA = type: lib.mkIf (shouldAdd type) (readFilesToAttrs exports.${type});
 in {
   options.programs.opencode.nx.addons.${name} = {
     enable = lib.mkEnableOption "${name}";
@@ -29,12 +32,12 @@ in {
   };
 
   config.programs.opencode = lib.mkIf cfg.enable {
-    skills.${name} = lib.mkIf (shouldAdd "skills") exports.skills;
+    skills.${name} = mkAdd "skills";
     settings = {
-      plugins = lib.mkIf (shouldAdd "plugins") exports.plugins;
-      instructions = lib.mkIf (shouldAdd "instructions") exports.instructions;
+      plugins = mkAdd "plugins";
+      instructions = mkAdd "instructions";
     };
-    commands = lib.mkIf (shouldAdd "commands") (readFilesToAttrs exports.commands);
-    agents = lib.mkIf (shouldAdd "agents") (readFilesToAttrs exports.agents);
+    commands = mkAddReadFtoA "commands";
+    agents = mkAddReadFtoA "agents";
   };
 }
