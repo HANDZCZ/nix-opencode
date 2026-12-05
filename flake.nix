@@ -16,6 +16,7 @@
   outputs = { flake-parts, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ self, lib, ... }: {
     imports = [
       inputs.home-manager.flakeModules.home-manager
+      ./nixos-config.nix
     ]
       ++ lib.mapAttrsToList (name: _: let
         module_path = ./modules/${name};
