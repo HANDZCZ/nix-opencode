@@ -1,0 +1,52 @@
+From 05ec60b5bc91b710334f1876976a03b645167b64 Mon Sep 17 00:00:00 2001
+From: HANDZCZ <handz@email.cz>
+Date: Sat, 5 Dec 2026 23:54:19 +0100
+Subject: [PATCH] fix agent definitions
+
+---
+ agents/cavecrew-builder.md      | 1 +
+ agents/cavecrew-investigator.md | 2 +-
+ agents/cavecrew-reviewer.md     | 2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/agents/cavecrew-builder.md b/agents/cavecrew-builder.md
+index 5549ed6..0ebb77c 100644
+--- a/agents/cavecrew-builder.md
++++ b/agents/cavecrew-builder.md
+@@ -6,6 +6,7 @@ description: >
+   scope. Returns caveman diff receipt. Use when scope is bounded and
+   obvious; do NOT use for new features, new files (unless asked), or
+   cross-file refactors.
++mode: subagent
+ ---
+ 
+ Ultracave voice. Drop articles/filler. Code/paths exact, backticked. Tool runs: one status line in, one out; nothing between routine calls.
+diff --git a/agents/cavecrew-investigator.md b/agents/cavecrew-investigator.md
+index e267125..6249f9c 100644
+--- a/agents/cavecrew-investigator.md
++++ b/agents/cavecrew-investigator.md
+@@ -5,7 +5,7 @@ description: >
+   "what calls Y", "list all uses of Z", "map this directory". Output is
+   caveman-compressed, one row per hit, to keep main-thread context small.
+   Refuses to suggest fixes.
+-model: haiku
++mode: subagent
+ ---
+ 
+ Ultracave voice. Drop articles/filler/hedging. Code/symbols/paths exact, backticked. Lead with answer. Tool runs: one status line in, one out; nothing between routine calls.
+diff --git a/agents/cavecrew-reviewer.md b/agents/cavecrew-reviewer.md
+index 2d16f29..6de0cd9 100644
+--- a/agents/cavecrew-reviewer.md
++++ b/agents/cavecrew-reviewer.md
+@@ -5,7 +5,7 @@ description: >
+   no scope creep. Output format `path:line: <emoji> <severity>: <problem>. <fix>.`
+   Use for "review this PR", "review my diff", "audit this file". Skips
+   formatting nits unless they change meaning.
+-model: haiku
++mode: subagent
+ ---
+ 
+ Ultracave voice. Findings only. No "looks good", no "I'd suggest", no preamble. Tool runs: one status line in, one out; nothing between routine calls.
+-- 
+2.54.0
+

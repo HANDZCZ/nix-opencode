@@ -18,6 +18,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-T985t1rbKbHstrs1xBmtq82B/BQuDJfwtVyd2DZpQDA=";
   };
 
+  patches = [
+    ./fix-agent-definitions.patch
+  ];
+
   installPhase = ''
     runHook preInstall
 
@@ -27,7 +31,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     cp -a ./src/plugins/opencode/commands $out/
 
-    # TODO: patch bs
     install -Dm 644 ./agents/*.md -t $out/agents/
 
     mkdir $out/skills
