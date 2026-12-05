@@ -7,6 +7,8 @@ let
 
   exports = cfg.package.passthru.exports;
 
+  # turn path to a directory with md files to attribute set
+  # name is the name of the file without .md suffix and value is the contents of the file
   readFilesToAttrs = dir: lib.pipe dir [
     (lib.readDir)
     (lib.mapAttrs' (fileName: _: let
@@ -17,6 +19,9 @@ let
       )
     ))
   ];
+
+  # returns true if exports has the type attribute and it is not disabled
+  shouldAdd = type: exports ? ${type} && !lib.elem type (exports._disabled or []);
 in {
   options.programs.opencode.nx.addons.${name} = {
     enable = lib.mkEnableOption "${name}";
@@ -24,12 +29,12 @@ in {
   };
 
   config.programs.opencode = lib.mkIf cfg.enable {
-    skills.${name} = lib.mkIf (exports ? "skills") exports.skills;
+    skills.${name} = lib.mkIf (shouldAdd "skills") exports.skills;
     settings = {
-      plugins = lib.mkIf (exports ? "plugins") exports.plugins;
-      instructions = lib.mkIf (exports ? "instructions") exports.instructions;
+      plugins = lib.mkIf (shouldAdd "plugins") exports.plugins;
+      instructions = lib.mkIf (shouldAdd "instructions") exports.instructions;
     };
-    commands = lib.mkIf (exports ? "commands") (readFilesToAttrs exports.commands);
-    agents = lib.mkIf (exports ? "agents") (readFilesToAttrs exports.agents);
+    commands = lib.mkIf (shouldAdd "commands") (readFilesToAttrs exports.commands);
+    agents = lib.mkIf (shouldAdd "agents") (readFilesToAttrs exports.agents);
   };
 }
