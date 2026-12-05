@@ -32,9 +32,9 @@
     ];
 
     flake.homeModules.default = {
-      imports = [
-        self.homeModules.addons
-        self.homeModules.permissions
+      imports = lib.pipe self.homeModules [
+        (lib.flip lib.removeAttrs [ "default" ])
+        lib.attrValues
       ];
     };
   });
