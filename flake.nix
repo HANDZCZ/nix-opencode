@@ -13,7 +13,7 @@
     };
   };
 
-  outputs = { flake-parts, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ lib, ... }: {
+  outputs = { flake-parts, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ self, lib, ... }: {
     imports = [
       inputs.home-manager.flakeModules.home-manager
     ]
@@ -30,5 +30,12 @@
       "x86_64-linux"
       "aarch64-linux"
     ];
+
+    flake.homeModules.default = {
+      imports = [
+        self.homeModules.addons
+        self.homeModules.permissions
+      ];
+    };
   });
 }
