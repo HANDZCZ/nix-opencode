@@ -24,6 +24,8 @@
       in
         if builtins.pathExists "${module_path}/default.nix" then
           import module_path
+        else if builtins.pathExists "${module_path}/bundle-source.nix" then
+          import ./defaults/bundle module_args
         else
           import ./defaults/addon module_args
       ) (builtins.readDir ./modules);
