@@ -72,6 +72,15 @@ Import the combined module and configure to your liking:
 If you prefer, import only the category you need:
 `homeModules.addons`, `homeModules.bundles`, or `homeModules.permissions`
 
+You can also add an overlay that add all packages from this flake under `nix-opencode`.
+So you can access the packages like this `pkgs.nix-opencode.caveman`.
+
+```nix
+nixpkgs.overlays = [
+  inputs.nix-opencode.overlays.default
+];
+```
+
 ## Addons
 
 Enable one with:
@@ -84,7 +93,7 @@ Each addon has a `package` option. Override it to disable part's of that addon o
 
 ```nix
 programs.opencode.nx.addons.caveman.package =
-  inputs.nix-opencode.packages.${pkgs.stdenv.hostPlatform.system}.caveman.overrideAttrs (prev:
+  pkgs.nix-opencode.caveman.overrideAttrs (prev:
     # lib.recursiveUpdate is necessary, otherwise you will override the default package config
     lib.recursiveUpdate prev {
       # disable adding caveman instructions to the opencode config
