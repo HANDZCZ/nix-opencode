@@ -9,6 +9,8 @@ let
           inputs.home-manager.nixosModules.default
         ];
 
+        nixpkgs.overlays = [ self.overlays.default ];
+
         # dummy config
         boot.loader.grub.enable = false;
         fileSystems."/" = {
@@ -83,7 +85,7 @@ in {
           ponytail.enable = true;
           caveman = {
             enable = true;
-            package = self.packages.${pkgs.stdenv.hostPlatform.system}.caveman.overrideAttrs (prev:
+            package = pkgs.nix-opencode.caveman.overrideAttrs (prev:
               lib.recursiveUpdate prev {
                 #passthru.exports._disabled = [ "instructions" ];
               }
@@ -93,7 +95,7 @@ in {
       };
     });
 
-    test-bundles = mkHost ({ lib, pkgs, ... }: {
+    test-bundles = mkHost ({ ... }: {
       home-manager.sharedModules = [
         self.homeModules.bundles
       ];
@@ -104,6 +106,7 @@ in {
             enable = true;
             skills.include = [
               ".+/(handoff|wait-what)"
+              ".+/setup-pre-commit"
             ];
           };
         };
