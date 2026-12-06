@@ -4,10 +4,10 @@ let
   cfg = config.programs.opencode.nx.permissions;
 
   expandResources = { action, resources, effect, priority }:
-    resources |> lib.map (resource: { inherit action resource effect priority; });
+    lib.map (resource: { inherit action resource effect priority; }) resources;
 
   expandActions = { actions, resources, effect, priority }:
-    actions |> lib.map (action: expandResources { inherit action resources effect priority; });
+    lib.map (action: expandResources { inherit action resources effect priority; }) actions;
 
   expandPermission = { actions, priority, ... }@args: let
     mkExpand = effect:
@@ -23,10 +23,11 @@ let
       (mkExpand "deny")
     ];
 
-  permissions = cfg.rules
-    |> lib.map expandPermission
-    |> lib.flatten
-    |> lib.sortOn (p: p.priority);
+  permissions = lib.pipe cfg.rules [
+    (lib.map expandPermission)
+    lib.flatten
+    (lib.sortOn (p: p.priority))
+  ];
 in {
   options.programs.opencode.nx.permissions = {
     enable = lib.mkEnableOption "opencode permission rules";
