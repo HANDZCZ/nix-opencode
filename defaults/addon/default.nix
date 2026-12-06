@@ -1,9 +1,7 @@
-{ name, ... }:
+{ name, module_path, ... }:
 { moduleWithSystem, ... }:
 
-let
-  module_path = ../modules/${name};
-in {
+{
   perSystem = { pkgs, ... }: {
     packages.${name} = pkgs.callPackage "${module_path}/package.nix" { pkg-name = name; };
   };

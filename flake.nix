@@ -20,11 +20,12 @@
     ]
       ++ lib.mapAttrsToList (name: _: let
         module_path = ./modules/${name};
+        module_args = { inherit name module_path; };
       in
         if builtins.pathExists "${module_path}/default.nix" then
           import module_path
         else
-          import ./defaults { inherit name; }
+          import ./defaults/addon module_args
       ) (builtins.readDir ./modules);
 
     systems = [
