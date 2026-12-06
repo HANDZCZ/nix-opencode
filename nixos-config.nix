@@ -61,6 +61,12 @@ in {
               (subOps: subOps.programs.opencode.nx.addons)
               (lib.mapAttrs (k: _: { enable = true; }))
             ];
+          bundles = lib.pipe
+            (options.home-manager.users.type.getSubOptions [])
+            [
+              (subOps: subOps.programs.opencode.nx.bundles)
+              (lib.mapAttrs (k: _: { enable = true; }))
+            ];
           permissions = self.nixosConfigurations.test-permissions.config.home-manager.users.nix.programs.opencode.nx.permissions;
         };
       };
@@ -82,6 +88,23 @@ in {
                 #passthru.exports._disabled = [ "instructions" ];
               }
             );
+          };
+        };
+      };
+    });
+
+    test-bundles = mkHost ({ lib, pkgs, ... }: {
+      home-manager.sharedModules = [
+        self.homeModules.bundles
+      ];
+
+      home-manager.users.nix = {
+        programs.opencode.nx.bundles = {
+          mattpocock-skills = {
+            enable = true;
+            skills.include = [
+              ".+/(handoff|wait-what)"
+            ];
           };
         };
       };
