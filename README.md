@@ -1,3 +1,3 @@
 
-# Agents, skills, commands and plugins for opencode
+# More power to opencode with nix
 

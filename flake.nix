@@ -1,5 +1,5 @@
 {
-  description = "Agent skills flake";
+  description = "Flake for opencode";
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
