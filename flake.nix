@@ -13,7 +13,7 @@
     };
   };
 
-  outputs = { flake-parts, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ self, lib, ... }: {
+  outputs = { flake-parts, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } ({ self, lib, withSystem, ... }: {
     imports = [
       inputs.home-manager.flakeModules.home-manager
       ./nixos-config.nix
@@ -41,5 +41,10 @@
         lib.attrValues
       ];
     };
+
+    flake.overlays.default = final: prev:
+      withSystem prev.stdenv.hostPlatform.system ({ config, ... }: {
+        nix-opencode = config.packages;
+      });
   });
 }
